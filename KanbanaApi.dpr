@@ -34,7 +34,7 @@ begin
   Kanbana.Controllers.Tasks.Registry;
 
   THorse.Listen(9000,
-    procedure(Horse: THorse)
+    procedure
     begin
       Writeln('Server is runing on port ' + THorse.Port.ToString);
       Write('Press return to stop...');
