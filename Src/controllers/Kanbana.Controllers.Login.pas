@@ -16,11 +16,14 @@ var
   Config: TConfigLogin;
 begin
   JWT := TJWT.Create;
-  Claims := JWT.Claims;
-  Claims.JSON := TJSONObject.Create;
-  Claims.IssuedAt := Now;
-  Claims.Expiration := IncHour(Now, Config.Expires);
-  Res.Send(TJSONObject.Create.AddPair('token', TJOSE.SHA256CompactToken(Config.Secret, JWT)));
+  try
+    Claims := JWT.Claims;
+    Claims.IssuedAt := Now;
+    Claims.Expiration := IncHour(Now, Config.Expires);
+    Res.Send(TJSONObject.Create.AddPair('token', TJOSE.SHA256CompactToken(Config.Secret, JWT)));
+  finally
+    JWT.Free;
+  end;
 end;
 
 procedure Registry;
